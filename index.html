@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thendos Review Dashboard · Steam Reviews Dashboard</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --pink:#c96ba8; --pink-d:#a04d88; --pink-l:#f5e0ef; --pink-m:#e8a7d5;
+      --purple:#7f77dd; --purple-l:#eeedfe; --purple-m:#b5b0ee;
+      --teal:#1d9e75; --teal-l:#e1f5ee;
+      --amber:#d98d2e; --red:#d95b6e;
+      --bg:#fdf8fc; --surface:#fff; --surface2:#f8f0f6; --surface3:#f1e4ee;
+      --border:rgba(180,100,160,.14); --border-m:rgba(180,100,160,.26);
+      --t1:#1e1319; --t2:#5a4a56; --t3:#9b7d93;
+      --r-sm:8px; --r-md:12px; --r-lg:16px;
+    }
+    html{font-size:16px}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t1)}
+    #root{min-height:100vh}
+    .hdr{background:var(--surface);border-bottom:1px solid var(--border-m);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;flex-wrap:wrap;gap:.5rem}
+    .hdr h1{font-size:17px;font-weight:600;letter-spacing:-.3px}.hdr h1 span{color:var(--pink)}
+    .hdr-sub{font-size:12px;color:var(--t3);margin-top:2px}
+    .badge{background:var(--pink-l);color:var(--pink-d);font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid var(--pink-m)}
+    .wrap{max-width:1800px;margin:0 auto;padding:1.5rem 1.5rem 3rem}
+    .fbar{display:flex;align-items:center;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap}
+    .flbl{font-size:12px;color:var(--t3)}
+    .fbtn{background:var(--surface);border:1px solid var(--border-m);color:var(--t2);font-size:12px;padding:5px 14px;border-radius:20px;cursor:pointer;transition:all .18s}
+    .fbtn:hover{border-color:var(--pink);color:var(--pink)}
+    .fbtn.active{background:var(--pink);border-color:var(--pink);color:#fff}
+    .kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:1.2rem}
+    .kpi{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-md);padding:1rem 1.2rem;transition:box-shadow .2s}
+    .kpi:hover{box-shadow:0 2px 12px rgba(201,107,168,.12)}
+    .kpi-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--t3);margin-bottom:5px}
+    .kpi-val{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1}
+    .kpi-sub{font-size:11px;color:var(--t3);margin-top:4px}
+    .c-pink{color:var(--pink)} .c-purple{color:var(--purple)} .c-teal{color:var(--teal)} .c-amber{color:var(--amber)}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .g3{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+    .g3b{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.2rem 1.3rem;transition:box-shadow .2s}
+    .card:hover{box-shadow:0 2px 16px rgba(201,107,168,.09)}
+    .ctitle{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);margin-bottom:.9rem}
+    .ctitle-main{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:3px}
+    .csub{font-size:12px;color:var(--t3);margin-bottom:.9rem}
+    .divider{height:1px;background:var(--border);margin:1rem 0}
+    .ch{position:relative;width:100%}
+    .gtbl{width:100%;border-collapse:collapse;font-size:13px}
+    .gtbl th{text-align:left;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;padding:0 0 8px;border-bottom:1px solid var(--border-m)}
+    .gtbl td{padding:9px 0;border-bottom:1px solid var(--border);vertical-align:middle}
+    .gtbl tr:last-child td{border-bottom:none}
+    .gname{font-weight:500;font-size:12px;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t1)}
+    .bbar-bg{background:var(--surface3);border-radius:4px;height:5px;width:85px}
+    .bbar-fill{height:5px;border-radius:4px}
+    .pct{font-size:11px;font-weight:700;margin-left:6px;min-width:30px}
+    .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .mcell{background:var(--surface2);border-radius:var(--r-sm);padding:.85rem 1rem}
+    .mcell-lbl{font-size:10px;color:var(--t3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+    .mcell-val{font-size:22px;font-weight:700;letter-spacing:-.4px}
+    .mcell-desc{font-size:10px;color:var(--t3);margin-top:3px}
+    .cm-wrap{margin-top:.75rem}
+    .cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .cm-cell{border-radius:var(--r-sm);padding:.6rem;text-align:center}
+    .cm-cell .cm-n{font-size:20px;font-weight:700}
+    .cm-cell .cm-l{font-size:10px;color:var(--t2);margin-top:2px}
+    .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+    .tag{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:500}
+    .tag.pos{background:rgba(29,158,117,.11);color:var(--teal);border:1px solid rgba(29,158,117,.2)}
+    .tag.neg{background:rgba(217,91,110,.09);color:var(--red);border:1px solid rgba(217,91,110,.2)}
+    .ilist{list-style:none}
+    .ilist li{display:flex;gap:9px;font-size:13px;line-height:1.6;color:var(--t2);margin-bottom:11px}
+    .ilist li:last-child{margin-bottom:0}
+    .idot{width:6px;height:6px;border-radius:50%;background:var(--pink);margin-top:7px;flex-shrink:0}
+    .ilist li strong{color:var(--t1)}
+    .statrow{display:flex;justify-content:space-between;margin-top:.75rem;flex-wrap:wrap;gap:.5rem}
+    .statitem{text-align:center}
+    .statval{font-size:16px;font-weight:700;color:var(--pink)}
+    .statlbl{font-size:10px;color:var(--t3);margin-top:2px}
+    .dleg{margin-top:.85rem}
+    .drow{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:7px}
+    .dlbl{display:flex;align-items:center;gap:7px;color:var(--t2)}
+    .ddot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+    .dcount{font-weight:600;color:var(--t1)}
+    .sleg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;font-size:11px;color:var(--t2)}
+    .sleg span{display:flex;align-items:center;gap:5px}
+    .sdot{width:9px;height:9px;border-radius:50%}
+    .loading{text-align:center;padding:5rem;color:var(--t3);font-size:14px}
+    .err{color:var(--red)}
+    .acq-tbl{width:100%;border-collapse:collapse;font-size:13px}
+    .acq-tbl th{text-align:left;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;padding:0 8px 10px 0;border-bottom:1px solid var(--border-m)}
+    .acq-tbl th:last-child{text-align:right}
+    .acq-tbl td{padding:9px 8px 9px 0;border-bottom:1px solid var(--border);vertical-align:middle;font-size:12px;color:var(--t2)}
+    .acq-tbl tr:last-child td{border-bottom:none}
+    .acq-tbl td:first-child{font-weight:500;color:var(--t1);font-size:12px;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .acq-rank{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:10px;font-weight:700;margin-right:8px;flex-shrink:0}
+    .acq-score{font-size:16px;font-weight:700;text-align:right}
+    .tier-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap}
+    .tier-1{background:rgba(29,158,117,.12);color:var(--teal);border:1px solid rgba(29,158,117,.22)}
+    .tier-2{background:rgba(217,141,46,.12);color:var(--amber);border:1px solid rgba(217,141,46,.22)}
+    .tier-3{background:rgba(127,119,221,.12);color:var(--purple);border:1px solid rgba(127,119,221,.22)}
+    .score-bar-bg{background:var(--surface3);border-radius:4px;height:5px;width:60px;display:inline-block;vertical-align:middle;margin-left:6px}
+    .score-bar-fill{height:5px;border-radius:4px;background:var(--pink)}
+    .acq-intro{font-size:12px;color:var(--t3);margin-bottom:1rem;line-height:1.6}
+    .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+    .pill{font-size:10px;padding:3px 9px;border-radius:20px;background:var(--surface2);border:1px solid var(--border-m);color:var(--t3)}
+    .pill strong{color:var(--t2)}
+    footer{text-align:center;padding:1.5rem;font-size:11px;color:var(--t3);border-top:1px solid var(--border)}
+    @media(max-width:800px){
+      .kpi-row{grid-template-columns:1fr 1fr}
+      .g2,.g3,.g3b{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+const C = {
+  pink:'#c96ba8', pinkL:'#e8c5dc', purple:'#7f77dd', purpleL:'#b5b0ee',
+  teal:'#1d9e75', amber:'#d98d2e', red:'#d95b6e',
+  grid:'rgba(180,100,160,.07)', label:'#9b7d93'
+};
+
+const colorFor = p => p >= 80 ? C.teal : p >= 65 ? C.amber : C.purple;
+
+function useChart(id, type, data, options, deps) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    ref.current.chart && ref.current.chart.destroy();
+    const ctx = ref.current.getContext('2d');
+    ref.current.chart = new Chart(ctx, { type, data, options });
+    return () => { ref.current?.chart?.destroy(); };
+  }, deps);
+  return ref;
+}
+
+function KPI({ label, value, sub, color }) {
+  return (
+    <div className="kpi">
+      <div className="kpi-lbl">{label}</div>
+      <div className={`kpi-val c-${color}`}>{value}</div>
+      <div className="kpi-sub">{sub}</div>
+    </div>
+  );
+}
+
+function ApprovalChart({ games }) {
+  const sorted = [...games].sort((a,b) => a.approval_pct - b.approval_pct);
+  const ref = useChart('approval', 'bar', {
+    labels: sorted.map(g => g.title.length > 22 ? g.title.slice(0,21)+'…' : g.title),
+    datasets: [{
+      data: sorted.map(g => g.approval_pct),
+      backgroundColor: sorted.map(g => colorFor(g.approval_pct)),
+      borderRadius: 4
+    }]
+  }, {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label: c=>` ${c.parsed.x.toFixed(1)}% approval` }}},
+    scales:{
+      x:{ min:0, max:105, grid:{color:C.grid}, ticks:{color:C.label, font:{size:11}, callback:v=>v+'%'} },
+      y:{ grid:{display:false}, ticks:{color:C.label, font:{size:11}} }
+    }
+  }, [games]);
+  return <div className="ch" style={{height:340}}><canvas ref={ref} role="img" aria-label="Horizontal bar chart of approval rate by game"/></div>;
+}
+
+function DonutChart({ rec, nrec }) {
+  const ref = useChart('donut', 'doughnut', {
+    labels:['Recommended','Not Recommended'],
+    datasets:[{ data:[rec,nrec], backgroundColor:[C.pink, C.purpleL], borderWidth:0 }]
+  }, { responsive:true, maintainAspectRatio:false, cutout:'68%', plugins:{legend:{display:false}} }, [rec,nrec]);
+  return <div className="ch" style={{height:190}}><canvas ref={ref} role="img" aria-label="Doughnut chart recommended vs not recommended"/></div>;
+}
+
+function EAChart({ ea_rec, nonea_rec }) {
+  const ref = useChart('ea', 'bar', {
+    labels:['Early access','Standard release'],
+    datasets:[{ data:[ea_rec, nonea_rec], backgroundColor:[C.pink, C.purple], borderRadius:4 }]
+  }, {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>` ${c.parsed.y}%`}}},
+    scales:{
+      x:{grid:{display:false}, ticks:{color:C.label, font:{size:11}}},
+      y:{min:0,max:100, grid:{color:C.grid}, ticks:{color:C.label, font:{size:11}, callback:v=>v+'%'}}
+    }
+  }, [ea_rec, nonea_rec]);
+  return <div className="ch" style={{height:105}}><canvas ref={ref} role="img" aria-label="Bar chart early access vs standard release recommendation rate"/></div>;
+}
+
+function ScatterChart({ games }) {
+  const ref = useChart('scatter', 'scatter', {
+    datasets:[{
+      label:'Games',
+      data: games.map(g => ({ x:g.avg_hours, y:g.approval_pct, title:g.title })),
+      backgroundColor: games.map(g => colorFor(g.approval_pct)),
+      pointRadius:7, pointHoverRadius:10
+    }]
+  }, {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{ label: ctx=>[`${ctx.raw.title}`,`Avg hours: ${ctx.raw.x}h`,`Approval: ${ctx.raw.y}%`] }}
+    },
+    scales:{
+      x:{ grid:{color:C.grid}, ticks:{color:C.label,font:{size:11}}, title:{display:true,text:'Avg hours played',color:C.label,font:{size:11}} },
+      y:{ min:50,max:105, grid:{color:C.grid}, ticks:{color:C.label,font:{size:11},callback:v=>v+'%'} }
+    }
+  }, [games]);
+  return <div className="ch" style={{height:260}}><canvas ref={ref} role="img" aria-label="Scatter chart hours played vs approval rate per game"/></div>;
+}
+
+function TimelineChart({ monthly }) {
+  const filtered = monthly.filter(m => m.year_month >= '2015-01');
+  const labels   = filtered.map(m => { const [y,mo]=m.year_month.split('-'); return mo==='01'?y:(mo==='07'?'Jul':''); });
+  const vals     = filtered.map(m => m.count);
+  const ref = useChart('tl', 'line', {
+    labels,
+    datasets:[{ data:vals, borderColor:C.pink, backgroundColor:'rgba(201,107,168,.08)', fill:true, tension:.35, pointRadius:0, pointHoverRadius:4 }]
+  }, {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{title:i=>filtered[i[0].dataIndex]?.year_month}}},
+    scales:{
+      x:{ grid:{color:C.grid}, ticks:{color:C.label,font:{size:11},autoSkip:false,maxRotation:0} },
+      y:{ grid:{color:C.grid}, ticks:{color:C.label,font:{size:11}} }
+    }
+  }, [monthly]);
+  return <div className="ch" style={{height:180}}><canvas ref={ref} role="img" aria-label="Line chart monthly review volume 2015 to 2019"/></div>;
+}
+
+function HoursDistChart({ buckets }) {
+  const ref = useChart('hdist', 'bar', {
+    labels: buckets.map(b=>b.label),
+    datasets:[{ data:buckets.map(b=>b.count), backgroundColor:C.teal, borderRadius:4 }]
+  }, {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>`${c.parsed.y.toLocaleString()} reviews`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{color:C.label,font:{size:11}}},
+      y:{grid:{color:C.grid},ticks:{color:C.label,font:{size:11},callback:v=>v.toLocaleString()}}
+    }
+  }, [buckets]);
+  return <div className="ch" style={{height:190}}><canvas ref={ref} role="img" aria-label="Bar chart review count by hours played bracket"/></div>;
+}
+
+function HoursRecChart({ buckets }) {
+  const ref = useChart('hrec', 'bar', {
+    labels: buckets.map(b=>b.label),
+    datasets:[{ data:buckets.map(b=>b.rec_rate), backgroundColor:C.purple, borderRadius:4 }]
+  }, {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>`${c.parsed.y.toFixed(1)}%`}}},
+    scales:{
+      x:{grid:{display:false},ticks:{color:C.label,font:{size:11}}},
+      y:{min:0,max:100,grid:{color:C.grid},ticks:{color:C.label,font:{size:11},callback:v=>v+'%'}}
+    }
+  }, [buckets]);
+  return <div className="ch" style={{height:130}}><canvas ref={ref} role="img" aria-label="Bar chart recommendation rate by hours bracket"/></div>;
+}
+
+function ConfusionMatrix({ cm }) {
+  const [[tn,fp],[fn,tp]] = cm;
+  const cells = [
+    { n:tn, label:'True Negative', bg:'rgba(127,119,221,.1)', color:'#7f77dd' },
+    { n:fp, label:'False Positive', bg:'rgba(217,91,110,.08)', color:'#d95b6e' },
+    { n:fn, label:'False Negative', bg:'rgba(217,91,110,.08)', color:'#d95b6e' },
+    { n:tp, label:'True Positive', bg:'rgba(29,158,117,.1)', color:'#1d9e75' },
+  ];
+  return (
+    <div className="cm-wrap">
+      <div className="ctitle" style={{marginBottom:'.5rem'}}>Confusion matrix (test set)</div>
+      <div className="cm-grid">
+        {cells.map(c => (
+          <div key={c.label} className="cm-cell" style={{background:c.bg}}>
+            <div className="cm-n" style={{color:c.color}}>{c.n.toLocaleString()}</div>
+            <div className="cm-l">{c.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function AcquisitionScorecard({ games }) {
+  const scored = games
+    .filter(g => g.total >= 7)
+    .map(g => {
+      const approvalScore  = (g.approval_pct / 100) * 40;
+      const hoursScore     = Math.min(g.median_hours / 300, 1) * 30;
+      const helpfulScore   = Math.min(g.avg_helpful / 300, 1) * 20;
+      const volumeScore    = Math.min(g.total / 500, 1) * 10;
+      const total          = approvalScore + hoursScore + helpfulScore + volumeScore;
+      return { ...g, score: Math.round(total * 10) / 10 };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  const tierLabel = s => s >= 70 ? ['Tier 1 — Acquire', 'tier-1'] : s >= 50 ? ['Tier 2 — Monitor', 'tier-2'] : ['Tier 3 — Pass', 'tier-3'];
+  const rankColor = i => i === 0 ? {bg:'#1d9e75',fg:'#fff'} : i === 1 ? {bg:'#d98d2e',fg:'#fff'} : i === 2 ? {bg:'#7f77dd',fg:'#fff'} : {bg:'var(--surface3)',fg:'var(--t3)'};
+
+  return (
+    <div style={{marginBottom:14}}>
+      <div className="card">
+        <div className="ctitle-main">Acquisition Priority Scorecard</div>
+
+
+        <table className="acq-tbl">
+          <thead>
+            <tr>
+              <th style={{paddingLeft:28}}>#</th>
+              <th>Game</th>
+              <th>Approval</th>
+              <th>Median hrs</th>
+              <th>Helpful votes</th>
+              <th>Tier</th>
+              <th>Score / 100</th>
+            </tr>
+          </thead>
+          <tbody>
+            {scored.map((g, i) => {
+              const [tl, tc] = tierLabel(g.score);
+              const rc = rankColor(i);
+              return (
+                <tr key={g.title}>
+                  <td style={{paddingLeft:0,width:28}}>
+                    <span className="acq-rank" style={{background:rc.bg,color:rc.fg}}>{i+1}</span>
+                  </td>
+                  <td title={g.title}>{g.title}</td>
+                  <td>{g.approval_pct.toFixed(0)}%</td>
+                  <td>{g.median_hours}h</td>
+                  <td>{g.avg_helpful.toFixed(1)}</td>
+                  <td><span className={`tier-badge ${tc}`}>{tl}</span></td>
+                  <td>
+                    <div style={{display:'flex',alignItems:'center',justifyContent:'flex-end',gap:6}}>
+                      <span className="score-bar-bg"><span className="score-bar-fill" style={{width:g.score+'%'}}></span></span>
+                      <span className="acq-score c-pink">{g.score}</span>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [data, setData]     = useState(null);
+  const [error, setError]   = useState(null);
+  const [filter, setFilter] = useState('all');
+
+  useEffect(() => {
+    fetch('analysis_results.json')
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(setData)
+      .catch(() => setError(true));
+  }, []);
+
+  if (error) return (
+    <div className="loading err">
+      Could not load analysis_results.json.<br/>
+      Make sure both files are in the same folder and you're using VS Code Live Server.
+    </div>
+  );
+  if (!data) return <div className="loading">Loading analysis results…</div>;
+
+  const { meta, overall, early_access, hours_buckets, monthly_volume, games, model, stats_tests, review_length } = data;
+
+  const eaLabel   = { all:'All reviews', True:'Early access', False:'Standard release' };
+  const recPct    = filter === 'all' ? overall.rec_pct
+                  : filter === 'True' ? early_access.ea_rec_pct
+                  : early_access.nonea_rec_pct;
+  const recCount  = filter === 'all' ? overall.recommended
+                  : filter === 'True' ? early_access.ea_count
+                  : early_access.nonea_count;
+  const totalShown = filter === 'all' ? meta.total_reviews
+                   : filter === 'True' ? early_access.ea_count
+                   : early_access.nonea_count;
+
+  const peakMonth = monthly_volume.reduce((a,b) => b.count > a.count ? b : a, monthly_volume[0]);
+  const filteredMonthly = filter === 'all' ? monthly_volume : monthly_volume; 
+
+  const topGames = [...games].sort((a,b)=>b.approval_pct-a.approval_pct).slice(0,8);
+
+  const insights = [
+    { key:'nlp', text: <><strong>NLP Classifier.</strong> The NLP classifier hit {model.cv_roc_mean} ± {model.cv_roc_std} across 5-fold CV - word choice predicts recommendations better than any numeric feature in the dataset.</> },
+    { key:'hours', text: <><strong>Playtime Hours.</strong> Recommended reviewers averaged more hours ({Math.round(overall.mean_hours)}h mean).</> },
+    { key:'helpful', text: <><strong>Positive reviews get {overall.helpful_ratio}× more helpful votes.</strong> Average helpful: {overall.avg_helpful_rec} for recommended vs {overall.avg_helpful_nrec} for negative - the community validates positive experiences more actively.</> },
+    { key:'niche', text: <><strong>Single-player games dominate the leaderboard.</strong> 9 games sit at 99%-100% approval (Factorio, Stardew Valley, Terraria, RimWorld, Subnautica) while live-service titles like Rocket League, Rust and GTA V cluster around 60%-67%.</> },
+  ];
+
+  return (
+    <>
+      <header className="hdr">
+        <div>
+          <h1><span>Thendos Review Dashboard</span> · Steam Reviews Dashboard</h1>
+          <div className="hdr-sub">{meta.total_reviews.toLocaleString()} reviews · {meta.total_games} games · {meta.date_min} → {meta.date_max}</div>
+        </div>
+      </header>
+
+      <div className="wrap">
+        {/* filter */}
+        <div className="fbar">
+          <span className="flbl">Showing:</span>
+          {['all','True','False'].map(f => (
+            <button key={f} className={`fbtn${filter===f?' active':''}`} onClick={()=>setFilter(f)}>
+              {eaLabel[f]}
+            </button>
+          ))}
+        </div>
+
+        {/* KPIs */}
+        <div className="kpi-row">
+          <KPI label="Total reviews"        value={totalShown.toLocaleString()} sub={`across ${meta.total_games} games`}       color="pink"/>
+          <KPI label="Recommendation rate"  value={recPct + '%'}               sub={`${recCount.toLocaleString()} recommended`} color="purple"/>
+          <KPI label="Median hours played"  value={overall.median_hours + 'h'} sub="before writing a review"                  color="teal"/>
+          <KPI label="Helpful vote ratio"   value={overall.helpful_ratio + '×'} sub="rec vs non-rec reviews"                  color="amber"/>
+        </div>
+
+        {/* row 1: approval bar + donut & EA */}
+        <div className="g3">
+          <div className="card">
+            <div className="ctitle">Approval rate by game</div>
+            <ApprovalChart games={games}/>
+          </div>
+          <div className="card">
+            <div className="ctitle">Overall sentiment split</div>
+            <DonutChart rec={overall.recommended} nrec={overall.not_recommended}/>
+            <div className="dleg">
+              <div className="drow">
+                <span className="dlbl"><span className="ddot" style={{background:'var(--pink)'}}></span>Recommended</span>
+                <span className="dcount">{overall.recommended.toLocaleString()}</span>
+              </div>
+              <div className="drow">
+                <span className="dlbl"><span className="ddot" style={{background:'var(--purple-m)'}}></span>Not recommended</span>
+                <span className="dcount">{overall.not_recommended.toLocaleString()}</span>
+              </div>
+            </div>
+            <div className="divider"/>
+            <div className="ctitle" style={{marginBottom:'.5rem'}}>Early access vs standard</div>
+            <EAChart ea_rec={early_access.ea_rec_pct} nonea_rec={early_access.nonea_rec_pct}/>
+
+          </div>
+        </div>
+
+        {/* row 2: scatter + game table */}
+        <div className="g2">
+          <div className="card">
+            <div className="ctitle-main">Hours played vs approval rate</div>
+            <div className="csub">Each dot is a game — hover to see name, hours, and approval</div>
+            <div className="sleg">
+              <span><span className="sdot" style={{background:C.teal}}></span>≥ 80% approval</span>
+              <span><span className="sdot" style={{background:C.amber}}></span>65–80%</span>
+              <span><span className="sdot" style={{background:C.purple}}></span>{'< 65%'}</span>
+            </div>
+            <ScatterChart games={games}/>
+          </div>
+          <div className="card">
+            <div className="ctitle">Top games by approval</div>
+            <table className="gtbl">
+              <thead><tr><th>Game</th><th>Approval</th><th>%</th></tr></thead>
+              <tbody>
+                {topGames.map(g => {
+                  const col = colorFor(g.approval_pct);
+                  return (
+                    <tr key={g.title}>
+                      <td className="gname" title={g.title}>{g.title}</td>
+                      <td><div className="bbar-bg"><div className="bbar-fill" style={{width:g.approval_pct+'%',background:col}}></div></div></td>
+                      <td className="pct" style={{color:col}}>{g.approval_pct.toFixed(0)}%</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* row 3: timeline */}
+        <div style={{marginBottom:14}}>
+          <div className="card">
+            <div className="ctitle-main">Monthly review volume (2015–2019)</div>
+            <div className="csub">Peaks align with major game releases — hover for exact month counts</div>
+            <TimelineChart monthly={monthly_volume}/>
+            <div className="statrow">
+              <div className="statitem"><div className="statval">{peakMonth.year_month}</div><div className="statlbl">Peak month</div></div>
+              <div className="statitem"><div className="statval">{peakMonth.count}</div><div className="statlbl">Reviews that month</div></div>
+              <div className="statitem"><div className="statval">{Math.round(monthly_volume.filter(m=>m.year_month>='2015-01').reduce((a,b)=>a+b.count,0)/monthly_volume.filter(m=>m.year_month>='2015-01').length)}</div><div className="statlbl">Monthly average</div></div>
+              <div className="statitem"><div className="statval">{review_length.mean}</div><div className="statlbl">Avg words / review</div></div>
+            </div>
+          </div>
+        </div>
+
+        {/* row 4: hours + model + insights */}
+        <div className="g3b">
+          <div className="card">
+            <div className="ctitle">Review count by hours played</div>
+            <HoursDistChart buckets={hours_buckets}/>
+            <div className="divider"/>
+            <div className="ctitle" style={{marginBottom:'.5rem'}}>Recommended rate by hours bracket</div>
+            <HoursRecChart buckets={hours_buckets}/>
+            <div style={{fontSize:11,color:'var(--t3)',marginTop:6}}>
+              Players with {'<'}10h recommend only {hours_buckets[0]?.rec_rate}% — likely refunds or wrong audience
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="ctitle">NLP model — TF-IDF + Logistic Regression</div>
+            <div className="mgrid" style={{marginBottom:'1rem'}}>
+              <div className="mcell">
+                <div className="mcell-lbl">ROC-AUC</div>
+                <div className="mcell-val c-teal">{model.roc_auc}</div>
+                <div className="mcell-desc">CV: {model.cv_roc_mean} ± {model.cv_roc_std}</div>
+              </div>
+              <div className="mcell">
+                <div className="mcell-lbl">Accuracy</div>
+                <div className="mcell-val c-pink">{(model.accuracy*100).toFixed(1)}%</div>
+                <div className="mcell-desc">Test set (20% held out)</div>
+              </div>
+              <div className="mcell">
+                <div className="mcell-lbl">Precision (rec)</div>
+                <div className="mcell-val c-purple">{(model.precision_rec*100).toFixed(0)}%</div>
+                <div className="mcell-desc">F1: {model.f1_rec.toFixed(2)}</div>
+              </div>
+              <div className="mcell">
+                <div className="mcell-lbl">Recall (rec)</div>
+                <div className="mcell-val c-amber">{(model.recall_rec*100).toFixed(0)}%</div>
+                <div className="mcell-desc">Train: {model.train_size.toLocaleString()}</div>
+              </div>
+            </div>
+            <ConfusionMatrix cm={model.confusion_matrix}/>
+            <div className="divider"/>
+            <div className="ctitle" style={{marginBottom:'.5rem'}}>Top predictive words (from TF-IDF weights)</div>
+            <div className="tags">
+              {model.top_pos_words.slice(0,10).map(w=><span key={w.word} className="tag pos">{w.word}</span>)}
+            </div>
+            <div className="tags">
+              {model.top_neg_words.slice(0,10).map(w=><span key={w.word} className="tag neg">{w.word}</span>)}
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="ctitle">Key findings</div>
+            <ul className="ilist">
+              {insights.map(i => (
+                <li key={i.key}><span className="idot"></span><div>{i.text}</div></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* acquisition scorecard */}
+        <AcquisitionScorecard games={games}/>
+
+      </div>
+      <footer>Thendo Mbedzi· Steam Reviews Dataset · {meta.total_reviews.toLocaleString()} reviews analysed</footer>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

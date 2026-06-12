@@ -1,0 +1,668 @@
+{
+  "meta": {
+    "total_reviews": 14610,
+    "total_games": 23,
+    "date_min": "2010-12-20",
+    "date_max": "2019-02-16"
+  },
+  "overall": {
+    "recommended": 10390,
+    "not_recommended": 4220,
+    "rec_pct": 71.1,
+    "mean_hours": 296.1,
+    "median_hours": 122.0,
+    "avg_helpful_rec": 4.72,
+    "avg_helpful_nrec": 1.24,
+    "helpful_ratio": 3.8
+  },
+  "stats_tests": {
+    "mannwhitney_hours": {
+      "U": 24860684.0,
+      "p": 0.0,
+      "significant": true
+    },
+    "chi2_early_access": {
+      "chi2": 159.28,
+      "p": 0.0,
+      "significant": true
+    }
+  },
+  "early_access": {
+    "ea_count": 4231,
+    "ea_rec_pct": 78.5,
+    "nonea_count": 10379,
+    "nonea_rec_pct": 68.1,
+    "diff_pp": 10.4
+  },
+  "hours_buckets": [
+    {
+      "label": "0\u201310h",
+      "count": 1605,
+      "rec_rate": 47.1
+    },
+    {
+      "label": "10\u201350h",
+      "count": 2936,
+      "rec_rate": 73.6
+    },
+    {
+      "label": "50\u2013200h",
+      "count": 4499,
+      "rec_rate": 74.3
+    },
+    {
+      "label": "200\u2013500h",
+      "count": 3094,
+      "rec_rate": 74.8
+    },
+    {
+      "label": "500h+",
+      "count": 2476,
+      "rec_rate": 73.3
+    }
+  ],
+  "monthly_volume": [
+    {
+      "year_month": "2015-01",
+      "count": 44
+    },
+    {
+      "year_month": "2015-02",
+      "count": 46
+    },
+    {
+      "year_month": "2015-03",
+      "count": 32
+    },
+    {
+      "year_month": "2015-04",
+      "count": 181
+    },
+    {
+      "year_month": "2015-05",
+      "count": 106
+    },
+    {
+      "year_month": "2015-06",
+      "count": 93
+    },
+    {
+      "year_month": "2015-07",
+      "count": 149
+    },
+    {
+      "year_month": "2015-08",
+      "count": 117
+    },
+    {
+      "year_month": "2015-09",
+      "count": 93
+    },
+    {
+      "year_month": "2015-10",
+      "count": 94
+    },
+    {
+      "year_month": "2015-11",
+      "count": 109
+    },
+    {
+      "year_month": "2015-12",
+      "count": 138
+    },
+    {
+      "year_month": "2016-01",
+      "count": 144
+    },
+    {
+      "year_month": "2016-02",
+      "count": 158
+    },
+    {
+      "year_month": "2016-03",
+      "count": 124
+    },
+    {
+      "year_month": "2016-04",
+      "count": 138
+    },
+    {
+      "year_month": "2016-05",
+      "count": 97
+    },
+    {
+      "year_month": "2016-06",
+      "count": 208
+    },
+    {
+      "year_month": "2016-07",
+      "count": 159
+    },
+    {
+      "year_month": "2016-08",
+      "count": 191
+    },
+    {
+      "year_month": "2016-09",
+      "count": 126
+    },
+    {
+      "year_month": "2016-10",
+      "count": 431
+    },
+    {
+      "year_month": "2016-11",
+      "count": 759
+    },
+    {
+      "year_month": "2016-12",
+      "count": 457
+    },
+    {
+      "year_month": "2017-01",
+      "count": 309
+    },
+    {
+      "year_month": "2017-02",
+      "count": 184
+    },
+    {
+      "year_month": "2017-03",
+      "count": 192
+    },
+    {
+      "year_month": "2017-04",
+      "count": 253
+    },
+    {
+      "year_month": "2017-05",
+      "count": 259
+    },
+    {
+      "year_month": "2017-06",
+      "count": 896
+    },
+    {
+      "year_month": "2017-07",
+      "count": 402
+    },
+    {
+      "year_month": "2017-08",
+      "count": 337
+    },
+    {
+      "year_month": "2017-09",
+      "count": 286
+    },
+    {
+      "year_month": "2017-10",
+      "count": 319
+    },
+    {
+      "year_month": "2017-11",
+      "count": 712
+    },
+    {
+      "year_month": "2017-12",
+      "count": 429
+    },
+    {
+      "year_month": "2018-01",
+      "count": 350
+    },
+    {
+      "year_month": "2018-02",
+      "count": 248
+    },
+    {
+      "year_month": "2018-03",
+      "count": 276
+    },
+    {
+      "year_month": "2018-04",
+      "count": 206
+    },
+    {
+      "year_month": "2018-05",
+      "count": 194
+    },
+    {
+      "year_month": "2018-06",
+      "count": 274
+    },
+    {
+      "year_month": "2018-07",
+      "count": 317
+    },
+    {
+      "year_month": "2018-08",
+      "count": 609
+    },
+    {
+      "year_month": "2018-09",
+      "count": 232
+    },
+    {
+      "year_month": "2018-10",
+      "count": 200
+    },
+    {
+      "year_month": "2018-11",
+      "count": 914
+    },
+    {
+      "year_month": "2018-12",
+      "count": 420
+    },
+    {
+      "year_month": "2019-01",
+      "count": 419
+    },
+    {
+      "year_month": "2019-02",
+      "count": 483
+    }
+  ],
+  "games": [
+    {
+      "title": "ACE COMBAT\u2122 7: SKIES UNKNOWN",
+      "total": 8,
+      "recommended": 8,
+      "approval_pct": 100.0,
+      "avg_hours": 27.4,
+      "median_hours": 25.5,
+      "avg_helpful": 295.25
+    },
+    {
+      "title": "RimWorld",
+      "total": 184,
+      "recommended": 184,
+      "approval_pct": 100.0,
+      "avg_hours": 248.7,
+      "median_hours": 130.5,
+      "avg_helpful": 14.65
+    },
+    {
+      "title": "Terraria",
+      "total": 239,
+      "recommended": 239,
+      "approval_pct": 100.0,
+      "avg_hours": 430.8,
+      "median_hours": 283.0,
+      "avg_helpful": 11.64
+    },
+    {
+      "title": "Subnautica",
+      "total": 204,
+      "recommended": 204,
+      "approval_pct": 100.0,
+      "avg_hours": 92.3,
+      "median_hours": 60.0,
+      "avg_helpful": 24.05
+    },
+    {
+      "title": "Stardew Valley",
+      "total": 183,
+      "recommended": 183,
+      "approval_pct": 100.0,
+      "avg_hours": 124.6,
+      "median_hours": 91.0,
+      "avg_helpful": 21.75
+    },
+    {
+      "title": "Warhammer 40,000: Mechanicus",
+      "total": 7,
+      "recommended": 7,
+      "approval_pct": 100.0,
+      "avg_hours": 22.7,
+      "median_hours": 20.0,
+      "avg_helpful": 61.29
+    },
+    {
+      "title": "Factorio",
+      "total": 158,
+      "recommended": 158,
+      "approval_pct": 100.0,
+      "avg_hours": 389.5,
+      "median_hours": 176.5,
+      "avg_helpful": 21.84
+    },
+    {
+      "title": "Beat Saber",
+      "total": 10,
+      "recommended": 10,
+      "approval_pct": 100.0,
+      "avg_hours": 57.3,
+      "median_hours": 26.5,
+      "avg_helpful": 230.0
+    },
+    {
+      "title": "Euro Truck Simulator 2",
+      "total": 330,
+      "recommended": 330,
+      "approval_pct": 100.0,
+      "avg_hours": 207.4,
+      "median_hours": 96.0,
+      "avg_helpful": 6.57
+    },
+    {
+      "title": "Left 4 Dead 2",
+      "total": 202,
+      "recommended": 201,
+      "approval_pct": 99.5,
+      "avg_hours": 310.6,
+      "median_hours": 82.5,
+      "avg_helpful": 24.32
+    },
+    {
+      "title": "Slay the Spire",
+      "total": 231,
+      "recommended": 229,
+      "approval_pct": 99.1,
+      "avg_hours": 147.0,
+      "median_hours": 107.0,
+      "avg_helpful": 9.61
+    },
+    {
+      "title": "RESIDENT EVIL 2 / BIOHAZARD RE:2",
+      "total": 496,
+      "recommended": 489,
+      "approval_pct": 98.6,
+      "avg_hours": 26.9,
+      "median_hours": 21.0,
+      "avg_helpful": 11.43
+    },
+    {
+      "title": "Insurgency: Sandstorm",
+      "total": 208,
+      "recommended": 196,
+      "approval_pct": 94.2,
+      "avg_hours": 46.0,
+      "median_hours": 30.0,
+      "avg_helpful": 0.0
+    },
+    {
+      "title": "Overcooked! 2",
+      "total": 10,
+      "recommended": 9,
+      "approval_pct": 90.0,
+      "avg_hours": 29.1,
+      "median_hours": 20.0,
+      "avg_helpful": 63.1
+    },
+    {
+      "title": "ASTRONEER",
+      "total": 576,
+      "recommended": 496,
+      "approval_pct": 86.1,
+      "avg_hours": 52.6,
+      "median_hours": 28.0,
+      "avg_helpful": 9.22
+    },
+    {
+      "title": "PLAYERUNKNOWN'S BATTLEGROUNDS",
+      "total": 2538,
+      "recommended": 1735,
+      "approval_pct": 68.4,
+      "avg_hours": 358.8,
+      "median_hours": 234.0,
+      "avg_helpful": 0.24
+    },
+    {
+      "title": "Rust",
+      "total": 2290,
+      "recommended": 1522,
+      "approval_pct": 66.5,
+      "avg_hours": 494.8,
+      "median_hours": 171.0,
+      "avg_helpful": 0.24
+    },
+    {
+      "title": "The Elder Scrolls V: Skyrim Special Edition",
+      "total": 976,
+      "recommended": 623,
+      "approval_pct": 63.8,
+      "avg_hours": 99.9,
+      "median_hours": 46.5,
+      "avg_helpful": 6.48
+    },
+    {
+      "title": "Grand Theft Auto V",
+      "total": 2173,
+      "recommended": 1374,
+      "approval_pct": 63.2,
+      "avg_hours": 289.1,
+      "median_hours": 182.0,
+      "avg_helpful": 0.5
+    },
+    {
+      "title": "Dead by Daylight",
+      "total": 1034,
+      "recommended": 652,
+      "approval_pct": 63.1,
+      "avg_hours": 250.3,
+      "median_hours": 97.0,
+      "avg_helpful": 0.19
+    },
+    {
+      "title": "Rocket League\u00ae",
+      "total": 1772,
+      "recommended": 1073,
+      "approval_pct": 60.6,
+      "avg_hours": 398.7,
+      "median_hours": 164.5,
+      "avg_helpful": 0.28
+    },
+    {
+      "title": "MONSTER HUNTER: WORLD",
+      "total": 774,
+      "recommended": 465,
+      "approval_pct": 60.1,
+      "avg_hours": 153.7,
+      "median_hours": 107.0,
+      "avg_helpful": 0.61
+    },
+    {
+      "title": "Farming Simulator 19",
+      "total": 7,
+      "recommended": 3,
+      "approval_pct": 42.9,
+      "avg_hours": 245.7,
+      "median_hours": 75.0,
+      "avg_helpful": 106.86
+    }
+  ],
+  "model": {
+    "roc_auc": 0.905,
+    "accuracy": 0.8333,
+    "precision_rec": 0.9132,
+    "recall_rec": 0.846,
+    "f1_rec": 0.8783,
+    "precision_nrec": 0.679,
+    "recall_nrec": 0.8021,
+    "f1_nrec": 0.7355,
+    "cv_roc_mean": 0.9003,
+    "cv_roc_std": 0.003,
+    "train_size": 11688,
+    "test_size": 2922,
+    "confusion_matrix": [
+      [
+        677,
+        167
+      ],
+      [
+        320,
+        1758
+      ]
+    ],
+    "top_pos_words": [
+      {
+        "word": "best",
+        "weight": 4.9623
+      },
+      {
+        "word": "amazing",
+        "weight": 4.6929
+      },
+      {
+        "word": "love",
+        "weight": 4.2588
+      },
+      {
+        "word": "great",
+        "weight": 4.2308
+      },
+      {
+        "word": "awesome",
+        "weight": 3.7783
+      },
+      {
+        "word": "good",
+        "weight": 3.4032
+      },
+      {
+        "word": "fun",
+        "weight": 2.938
+      },
+      {
+        "word": "nice game",
+        "weight": 2.929
+      },
+      {
+        "word": "addictive",
+        "weight": 2.7637
+      },
+      {
+        "word": "10 10",
+        "weight": 2.5939
+      },
+      {
+        "word": "fantastic",
+        "weight": 2.58
+      },
+      {
+        "word": "perfect",
+        "weight": 2.4549
+      },
+      {
+        "word": "10",
+        "weight": 2.4468
+      },
+      {
+        "word": "addicting",
+        "weight": 2.2617
+      },
+      {
+        "word": "great game",
+        "weight": 2.2164
+      },
+      {
+        "word": "highly",
+        "weight": 2.0321
+      },
+      {
+        "word": "truck",
+        "weight": 2.0305
+      },
+      {
+        "word": "fun play",
+        "weight": 1.9784
+      },
+      {
+        "word": "amazing game",
+        "weight": 1.9709
+      },
+      {
+        "word": "cool",
+        "weight": 1.9549
+      }
+    ],
+    "top_neg_words": [
+      {
+        "word": "worst",
+        "weight": -3.7985
+      },
+      {
+        "word": "boring",
+        "weight": -3.537
+      },
+      {
+        "word": "garbage",
+        "weight": -3.2512
+      },
+      {
+        "word": "banned",
+        "weight": -3.2355
+      },
+      {
+        "word": "servers",
+        "weight": -3.1761
+      },
+      {
+        "word": "horrible",
+        "weight": -2.9918
+      },
+      {
+        "word": "terrible",
+        "weight": -2.9099
+      },
+      {
+        "word": "crashes",
+        "weight": -2.8475
+      },
+      {
+        "word": "refund",
+        "weight": -2.8195
+      },
+      {
+        "word": "worse",
+        "weight": -2.7488
+      },
+      {
+        "word": "trash",
+        "weight": -2.7434
+      },
+      {
+        "word": "money",
+        "weight": -2.6892
+      },
+      {
+        "word": "community",
+        "weight": -2.6499
+      },
+      {
+        "word": "sucks",
+        "weight": -2.6386
+      },
+      {
+        "word": "broken",
+        "weight": -2.6212
+      },
+      {
+        "word": "unplayable",
+        "weight": -2.5036
+      },
+      {
+        "word": "dont buy",
+        "weight": -2.4981
+      },
+      {
+        "word": "server",
+        "weight": -2.4783
+      },
+      {
+        "word": "unless",
+        "weight": -2.4301
+      },
+      {
+        "word": "modding",
+        "weight": -2.4242
+      }
+    ]
+  },
+  "review_length": {
+    "mean": 44.1,
+    "median": 17,
+    "max": 1760
+  }
+}
